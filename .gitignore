@@ -1,0 +1,16 @@
+/.tools/
+/tmp/
+/.env
+.env
+.env.*
+!.env.example
+*.zip
+!/output/Threat demo assets.zip
+!/output/Leow web service demo.zip
+**/error-demo-output/
+**/service-trace.jsonl
+**/.DS_Store
+Thumbs.db
+~$*
+**/__pycache__/
+*.py[cod]

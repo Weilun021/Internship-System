@@ -1,0 +1,46 @@
+Use only with the local synthetic records described in the Word guide.
+Open the matching signed-in profile and page first. Replace the example ID 123
+with the actual known synthetic evaluation ID. These are proposed demos, not
+recorded test results from the reports.
+
+G2: Unauthorized assessment write, run as Supervisor B on an editable page B owns.
+
+{
+  const targetEvaluationId = 123;
+  const token = document.querySelector('input[name="_token"]').value;
+  const response = await fetch('/evaluations/' + targetEvaluationId, {
+    method: 'POST', credentials: 'same-origin',
+    headers: { 'X-CSRF-TOKEN': token, 'Accept': 'application/json' },
+    body: new URLSearchParams({ intent: 'save', feedback: 'DEMO-IDOR-ATTEMPT' })
+  });
+  console.log('Unauthorized save status:', response.status, await response.text());
+}
+
+G3: Counted report export requests, run as the synthetic Supervisor on /reports.
+Wait over 60 seconds after that account's previous report/export requests first.
+
+{
+  const url = new URL(location.href);
+  url.searchParams.set('download', 'csv');
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    const response = await fetch(url, { credentials: 'same-origin', cache: 'no-store' });
+    await response.text();
+    console.log('Export attempt', attempt, 'HTTP', response.status,
+      'redirected', response.redirected, 'path', new URL(response.url).pathname);
+  }
+}
+
+L3: Submit one prepared confirmation form. In the optional concurrent exercise,
+run once in each independent Admin profile on ports 8001 and 8003 while the
+Student lock helper reports LOCK HELD. Each page must contain the intended form.
+
+{
+  const form = [...document.forms].find(f => new URL(f.action).pathname.endsWith('/confirm'));
+  if (!form) throw new Error('Open the approved application page with its confirmation form first.');
+  const response = await fetch(form.action, {
+    method: 'POST', credentials: 'same-origin',
+    headers: { 'Accept': 'application/json' }, body: new FormData(form)
+  });
+  console.log('Confirmation:', response.status, 'redirected', response.redirected,
+    'path', new URL(response.url).pathname, await response.text());
+}

@@ -1,0 +1,1151 @@
+/* Shared infrastructure. Module owners: Edward Long Wai Pin, Leow Wei Lun, Goh Ming Xin. */
+.row-actions > form,
+.action-row > form,
+.vacancy-actions > form,
+.interview-management > form {
+    margin: 0;
+}
+
+.interview-card[id],
+.interview-booking[id] {
+    scroll-margin-top: 96px;
+}
+
+.application-overview .application-status-grid.is-terminal {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.comparison-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 16px;
+}
+
+.comparison-toolbar .comparison-fields {
+    margin-bottom: 0;
+}
+
+.comparison-fields .bounded-select-trigger {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.comparison-fields .bounded-select-options {
+    inset-inline: 14px;
+    top: calc(100% - 14px);
+    width: auto;
+    min-width: 0;
+    max-width: calc(100% - 28px);
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+.comparison-fields .bounded-select-options li {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.offer-letter-bar {
+    box-sizing: border-box;
+    min-height: 80px;
+    margin: 0;
+    padding: 16px 20px;
+    gap: 16px;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.offer-letter-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-width: 0;
+    margin-inline-start: auto;
+}
+
+.offer-letter-bar :is(.document-actions, .offer-comparison-actions) {
+    margin: 0;
+}
+
+.dashboard-body .offer-letter-actions .button {
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+@media (max-width: 650px) {
+    .offer-letter-actions {
+        flex-basis: 100%;
+        justify-content: flex-start;
+        margin-inline-start: 0;
+    }
+}
+
+.comparison-controls {
+    display: flex;
+    gap: 10px;
+    padding-bottom: 14px;
+}
+
+.comparison-controls .button {
+    white-space: nowrap;
+}
+
+.offer-comparison-actions {
+    margin-left: auto;
+}
+
+@media (max-width: 1100px) {
+    .comparison-toolbar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .comparison-controls {
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        padding-bottom: 0;
+    }
+}
+
+.cohort-create > form {
+    margin-top: 20px;
+}
+
+.placement-form .placement-fieldset {
+    margin-top: 12px;
+}
+
+.placement-form .placement-fieldset legend {
+    margin-bottom: 0;
+}
+
+.placement-form .placement-fieldset > .form-grid {
+    padding-top: 16px;
+}
+
+.opportunity-identity {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.opportunity-identity > div {
+    min-width: 0;
+}
+
+.company-avatar {
+    display: inline-grid;
+    place-items: center;
+    position: relative;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    border: 1px solid #dce2e9;
+    border-radius: 8px;
+    background: #eef1f5;
+    color: #33445b;
+    font-weight: 700;
+    font-size: 20px;
+    overflow: hidden;
+}
+
+.company-avatar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.company-opportunity-search {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+}
+
+.native-conversation {
+    display: grid;
+    gap: 6px;
+    padding: 16px 0;
+    border-bottom: 1px solid #dce2e9;
+}
+
+.dashboard-main:has(> .messaging-dock) {
+    min-width: 0;
+}
+
+.application-overview .application-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.application-heading > div {
+    min-width: 0;
+}
+
+.application-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.application-title-row h1 {
+    margin: 0;
+}
+
+.dashboard-main:has(> .messaging-dock) > .dashboard-content {
+    container-type: inline-size;
+    padding-bottom: 90px;
+}
+
+.messaging-dock {
+    position: fixed;
+    right: 16px;
+    bottom: 0;
+    z-index: 80;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    min-width: 0;
+    width: fit-content;
+    max-width: calc(100vw - 32px);
+    border: 0;
+    background: transparent;
+    pointer-events: none;
+}
+
+.messaging-dock > noscript {
+    padding: 12px 16px;
+    border: 1px solid #d2d9e2;
+    background: #fff;
+    pointer-events: auto;
+}
+
+.has-messaging-open .messaging-panel {
+    display: flex;
+    flex-direction: column;
+    width: 360px;
+    height: min(650px, calc(100dvh - 90px));
+    max-height: calc(100dvh - 90px);
+}
+
+.opportunity-facts {
+    font-size: 14px;
+    font-weight: 600;
+    color: #33445b;
+}
+
+.tracker-filter-fields {
+    grid-template-columns: minmax(220px, 2fr) repeat(2, minmax(150px, 1fr)) auto;
+    align-items: end;
+}
+
+.tracker-filter-fields .row-actions {
+    justify-content: flex-end;
+    margin: 0;
+    flex-wrap: nowrap;
+}
+
+.application-questions {
+    min-width: 0;
+    padding: 20px;
+    margin: 0;
+    border: 1px solid #d6dee8;
+    border-radius: 8px;
+}
+
+.application-questions legend {
+    font-weight: 700;
+}
+
+.question-row {
+    display: flex;
+    align-items: end;
+    gap: 12px;
+    margin: 12px 0;
+}
+
+.question-row label {
+    flex: 1;
+    min-width: 0;
+}
+
+.question-row input {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+}
+
+.interview-management {
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.interview-editor > summary {
+    margin: 0;
+}
+
+.interview-editor.is-enhanced {
+    margin-top: 18px;
+}
+
+.meeting-url {
+    display: inline-block;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+.slot-row {
+    padding: 20px;
+    border: 1px solid #dce2e9;
+    background: #f6f7f9;
+    border-radius: 10px;
+}
+
+.slot-row strong {
+    display: block;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.slot-row p {
+    margin: 8px 0 0;
+}
+
+.recruitment-notes.stack {
+    gap: 18px;
+}
+
+.recruitment-notes > h2,
+.recruitment-notes > .helper {
+    margin: 0;
+}
+
+.recruitment-note {
+    padding: 18px 20px;
+    background: #f5f6f8;
+    border: 1px solid #dce2e9;
+    border-radius: 8px;
+}
+
+.recruitment-note header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 20px;
+    flex-wrap: wrap;
+}
+
+.recruitment-note time {
+    font-size: 13px;
+    color: #526174;
+}
+
+.recruitment-note p {
+    margin: 12px 0 0;
+    line-height: 1.6;
+}
+
+.chat-avatar {
+    display: inline-flex;
+    position: relative;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #e6eaf0;
+    color: #243b59;
+    font-weight: 700;
+}
+
+.chat-avatar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.application-chat-message {
+    display: flex;
+    gap: 12px;
+    padding: 18px 0;
+    border-bottom: 1px solid #e0e5eb;
+}
+
+.application-chat-message > div {
+    min-width: 0;
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.application-chat-message small {
+    display: block;
+    margin: 5px 0;
+    color: #526174;
+}
+
+.application-chat-message p {
+    margin: 10px 0 0;
+    line-height: 1.6;
+}
+
+.messaging-panel {
+    position: relative;
+    width: 220px;
+    max-width: 100%;
+    z-index: 50;
+    border: 1px solid #d2d9e2;
+    border-radius: 10px 10px 0 0;
+    box-shadow: 0 2px 20px #18233626;
+    background: #fff;
+    overflow: hidden;
+    pointer-events: auto;
+}
+
+.messaging-header {
+    display: flex;
+    align-items: center;
+    padding: 2px 8px 2px 0;
+    min-height: 50px;
+}
+
+.messaging-toggle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 14px;
+    background: #fff;
+    color: #202632;
+    border: 0;
+    cursor: pointer;
+    text-align: left;
+}
+
+.messaging-toggle strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.messaging-unread-count {
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.messaging-conversation.is-unread strong {
+    font-weight: 700;
+}
+
+.messaging-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.messaging-header-actions > button,
+.messaging-header-actions > a {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 36px;
+    padding: 6px;
+    border: 0;
+    border-radius: 4px;
+    color: #526174;
+    background: transparent;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.messaging-header-actions svg {
+    width: 17px;
+    height: 17px;
+}
+
+.messaging-header-actions > :hover {
+    color: #18181b;
+    background: #f1f3f5;
+}
+
+.messaging-panel:not(.is-expanded) .messaging-header-actions > :not([data-message-collapse]) {
+    display: none;
+}
+
+.messaging-toggle .user-avatar {
+    width: 26px;
+    height: 26px;
+    flex: 0 0 26px;
+    border-radius: 50%;
+    background: #edf1f6;
+    color: #243b59;
+}
+
+.messaging-toggle [data-messaging-chevron] {
+    margin-left: auto;
+    font-size: 16px;
+}
+
+.messaging-content {
+    border-top: 1px solid #dce2e9;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.messaging-list-view,
+.messaging-thread {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.messaging-search {
+    padding: 10px 14px;
+    margin: 0;
+}
+
+.messaging-search label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.messaging-search-field {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 6px;
+    background: #edf3f7;
+    border: 1px solid transparent;
+    border-radius: 5px;
+}
+
+.messaging-search-field:focus-within {
+    border-color: #526174;
+}
+
+.messaging-search-field > button {
+    display: grid;
+    place-items: center;
+    flex: 0 0 32px;
+    height: 40px;
+    padding: 4px;
+    color: #526174;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+.messaging-search-field .ui-icon {
+    width: 18px;
+    height: 18px;
+}
+
+.messaging-search input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: 40px;
+    font-size: 14px;
+    border: 0;
+    outline: none;
+    box-shadow: none;
+    padding: 0 4px;
+    background: transparent;
+}
+
+.messaging-conversations {
+    overflow-y: auto;
+    flex: 1;
+}
+
+.messaging-conversation {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    gap: 12px;
+    min-height: 80px;
+    padding: 15px 14px;
+    border: 0;
+    border-bottom: 1px solid #e3e7ec;
+    text-align: left;
+    background: #fff;
+    color: #202632;
+    cursor: pointer;
+}
+
+.messaging-conversation:hover,
+.messaging-conversation:focus-visible {
+    background: #f0f4f9;
+}
+
+.messaging-conversation-summary {
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+    flex: 1;
+}
+
+.messaging-conversation .chat-avatar {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+}
+
+.messaging-conversation-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+}
+
+.messaging-conversation-heading strong {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.messaging-conversation-heading time {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 400;
+    color: #657080;
+}
+
+.messaging-conversation strong,
+.messaging-conversation small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.messaging-conversation small {
+    color: #526174;
+    font-size: 13px;
+}
+
+.messaging-thread-header {
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #e3e7ec;
+}
+
+.messaging-thread-header > div {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.messaging-thread-header small {
+    display: block;
+    margin-top: 5px;
+    color: #526174;
+}
+
+.messaging-thread-header > a {
+    font-size: 13px;
+}
+
+.messaging-log {
+    overflow-y: auto;
+    flex: 1;
+    min-height: 100px;
+    padding: 14px;
+    background: #f7f8fa;
+}
+
+.messaging-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 14px 0;
+}
+
+.messaging-message > div {
+    background: #fff;
+    border: 1px solid #dce2e9;
+    border-radius: 0 10px 10px;
+    padding: 12px;
+    min-width: 0;
+    max-width: calc(100% - 48px);
+}
+
+.messaging-message.is-mine > div {
+    background: #edf2f8;
+}
+
+.messaging-message strong {
+    font-size: 13px;
+}
+
+.messaging-message p {
+    margin: 8px 0;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.messaging-message time {
+    display: block;
+    font-size: 11px;
+    color: #526174;
+}
+
+.messaging-compose {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 12px 14px;
+    border-top: 1px solid #dce2e9;
+}
+
+.messaging-compose textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    max-height: 100px;
+    padding: 10px;
+    resize: vertical;
+    font: inherit;
+    font-size: 14px;
+}
+
+.messaging-compose-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 8px;
+    min-width: 0;
+}
+
+.messaging-compose-row .button {
+    min-height: 44px;
+    padding: 10px 12px;
+    white-space: nowrap;
+}
+
+.messaging-feedback {
+    font-size: 13px;
+    margin: 0;
+    padding: 12px 16px;
+    background: #f1f4f8;
+    color: #33445b;
+}
+
+.messaging-feedback.is-error {
+    color: #a31d2b;
+    background: #fff1f2;
+}
+
+@media (pointer: coarse) {
+    .messaging-header-actions > button,
+    .messaging-header-actions > a {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .messaging-search-field > button {
+        flex-basis: 44px;
+        min-height: 44px;
+    }
+
+}
+
+@media (max-width: 1200px) {
+    .tracker-filter-fields {
+        grid-template-columns: minmax(200px, 2fr) repeat(2, minmax(140px, 1fr));
+    }
+
+    .tracker-filter-fields .row-actions {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .messaging-dock {
+        right: 12px;
+        max-width: calc(100vw - 24px);
+    }
+}
+
+@container (max-width: 800px) {
+    .tracker-filter-fields,
+    .opportunity-search,
+    .application-filters,
+    .talent-filters {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tracker-filter-fields .row-actions {
+        flex-wrap: wrap;
+    }
+
+    .vacancy-card-header {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .vacancy-actions {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+}
+
+.student-home .vacancy-card {
+    position: relative;
+}
+
+.student-home .vacancy-card-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.student-home .vacancy-card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
+.student-home .vacancy-card:has(.vacancy-card-link:hover) {
+    border-color: var(--color-primary);
+}
+
+.student-home .vacancy-card-link:focus-visible::after {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+.student-home .vacancy-card .button {
+    position: relative;
+    z-index: 1;
+}
+
+.placement-request-card {
+    display: grid;
+    gap: 18px;
+}
+
+.placement-request-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.placement-request-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+    gap: 12px;
+    margin: 0;
+}
+
+.placement-request-facts > div {
+    padding: 14px 16px;
+    border: 1px solid #e0e6ed;
+    border-radius: 8px;
+    background: #f9fafc;
+}
+
+.placement-request-facts dt {
+    font-size: 14px;
+    color: #536780;
+}
+
+.placement-request-facts dd {
+    margin: 6px 0 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.placement-request-footer {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.application-job-details > summary {
+    padding: 4px 0;
+    font-weight: 600;
+    color: var(--color-ink);
+    cursor: pointer;
+}
+
+.application-company-details {
+    margin-top: 18px;
+    padding: 20px;
+    border: 1px solid #dce3ec;
+    border-radius: 8px;
+    background: #f9fafc;
+}
+
+.application-company-details h2,
+.application-company-details .helper {
+    margin: 0 0 6px;
+}
+
+.application-company-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 16px 0 0;
+}
+
+.application-company-facts > div {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #e0e6ed;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.application-company-address {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 700px) {
+    .application-company-facts {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.application-company-facts dt {
+    margin-bottom: 6px;
+    color: #536780;
+    font-size: 14px;
+}
+
+.application-company-facts dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.tracker-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 1px solid #dce3ec;
+}
+
+.tracker-tabs a {
+    padding: 12px 18px;
+    border-bottom: 3px solid transparent;
+    color: #536780;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.tracker-tabs a[aria-current="page"] {
+    border-bottom-color: #365f97;
+    color: #203858;
+}
+
+.tracker-tabs a:hover {
+    background: #edf2f8;
+}
+
+.rejected-application-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 16px;
+}
+
+.rejected-application-card {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+    padding: 20px;
+    border: 1px solid #dce3ec;
+    border-radius: 8px;
+    background: #f9fafc;
+}
+
+.rejected-application-card h3,
+.rejected-application-card p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.tracker-rejected-filters .tracker-filter-fields {
+    grid-template-columns: minmax(0, 1fr) auto;
+}
+
+@media (max-width: 700px) {
+    .tracker-rejected-filters .tracker-filter-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.placement-request-card h3 {
+    margin: 0;
+}
+
+.placement-request-card p {
+    margin: 8px 0 0;
+}
+
+.placement-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+}
+
+.placement-detail-grid > div {
+    padding: 16px 20px;
+    background: #f5f7fa;
+    border: 1px solid #dce3ec;
+    border-radius: 10px;
+}
+
+.placement-detail-grid dt {
+    color: #536780;
+    font-size: 14px;
+}
+
+.placement-detail-grid dd {
+    margin: 8px 0 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.placement-document-list,
+.placement-review-summary {
+    display: grid;
+    gap: 16px;
+}
+
+.placement-request-card .row-actions {
+    flex-wrap: wrap;
+}
+
+.placement-request-navigation {
+    justify-content: flex-end;
+}
+
+.placement-submission-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.placement-submission-heading h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.placement-submission-identity h2,
+.placement-submission-identity p {
+    margin: 0 0 6px;
+}
+
+.placement-feedback h3,
+.placement-feedback p,
+.placement-review-comment h4 {
+    margin: 0;
+}
+
+.placement-feedback > p {
+    margin-top: 6px;
+}
+
+.placement-review-comment {
+    margin-top: 16px;
+    padding: 16px;
+    border: 0;
+    border-radius: 4px;
+    background: #fff;
+    color: #18181b;
+}
+
+.placement-review-comment h4 {
+    margin-bottom: 8px;
+    font-size: 0.875rem;
+    color: #536780;
+}
+
+.placement-review-comment p {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+@container (max-width: 600px) {
+    .form-grid,
+    .interview-facts,
+    .application-status-grid,
+    .job-facts,
+    .profile-grid,
+    .opportunity-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .placement-detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .company-opportunity-search {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .tracker-filter-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tracker-filter-fields .row-actions {
+        flex-wrap: wrap;
+    }
+
+
+    .question-row {
+        flex-wrap: wrap;
+    }
+
+    .question-row label {
+        flex-basis: 100%;
+    }
+}
+.company-workspace .application-overview .button-review {
+    background: #fff3c4;
+    border-color: #fff3c4;
+    color: #755000;
+}
+
+.company-workspace .application-overview .button-review:hover {
+    background: #ffecab;
+    border-color: #ffecab;
+}
+
+.company-workspace .application-overview .button-review:focus-visible {
+    outline: 2px solid #755000;
+    outline-offset: 3px;
+}
+
